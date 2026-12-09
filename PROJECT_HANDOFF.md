@@ -1,7 +1,9 @@
-# 项目交接
+# Project handoff
 
-2026-12-09。首次交付 Figma 到 Android 原生交接 Skill。新增 Figma URL 和完整切图两条输入路线、开工依赖及授权流程、页面与交互验收、完整交接 ZIP 清单。
+Updated 2026-12-09. The public skill documentation and GitHub metadata are in English. The README documents prerequisites with installation links, required inputs, deliverables, and an example request.
 
-入口为 SKILL.md。references 下提供依赖检查、提示词案例和交付验收模板。README 提供安装与首次使用示例。Skill 本身只包含文档，无构建、签名、运行或部署凭证。下游项目按自己的环境获取依赖和配置。
+Start with [SKILL.md](SKILL.md). The preflight guide covers Figma and local export routes and approval for missing dependencies. The reference guides provide repair examples and acceptance checks.
 
-发布仓库为 ak474399-sketch/figma-to-android-handoff。验证范围包括 Skill 结构、文档链接和流程场景检查。完整 Android 应用的构建、设备测试和设计导出在使用 Skill 的具体项目中执行。
+This repository contains documentation only. The skill itself requires no build, signing, or deployment credentials. Downstream app projects use their own environment and configuration.
+
+Public repository: [ak474399-sketch/figma-to-android-handoff](https://github.com/ak474399-sketch/figma-to-android-handoff). Validation covers skill structure, English text, and relative links. Android builds and design exports are performed in the downstream project when the skill is used.

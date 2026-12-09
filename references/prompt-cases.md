@@ -1,15 +1,15 @@
-# 常见问题与修复提示词
+# Repair prompts and examples
 
-先定位触发条件并保留一份修改前证据。把表里可复制指令中的对象替换为项目实际路径和状态。
+Capture the current behavior and name the affected screen, component, and state. Replace the example objects with real project references.
 
-| 情况 | 可复制指令 | 验收示范 |
-|---|---|---|
-| 原稿相互冲突 | 对照两个设计版本和已确认的 PRD，列出同一入口的标题、可选项和返回目标。找不到用户决策时先询问冲突项 | 两张画板跳到不同页面，记录两种去向及确认采用的画板节点 |
-| 素材造型或信息层级偏差 | 检查当前组所有素材的轮廓、识别度、材质和主次。先定位偏差，再修复对应素材，保留已通过版本 | 同类入口的图标主次失衡，修复后在同一栅格按实际显示大小对比 |
-| 透明度、清晰度或主体占比异常 | 检查同批原图的尺寸、Alpha、有效边界和运行缩放，在浅色与深色底上看边缘。用可用源图层重新导出 | 空态插图在深色底显出白框，改用透明位图，确认抗锯齿边缘及实际占位 |
-| 底部动作或键盘遮挡 | 截图记录目标动作、系统栏、键盘覆盖范围，检查所有同类底部组件。修复后实际点击最后一项 | 手势导航和三键导航各打开最长菜单，滚到底后点击最后一个可见动作 |
-| 结果页返回错误 | 同步对照路由表和运行栈，分别验证关闭、系统返回、预览返回。记录每条路径的起点、操作和落点 | 转换完成后关闭回首页，从预览返回先回转换结果再关闭 |
-| 系统入口缺能力 | 在支持和不支持目标系统能力的设备上确认点击行为，按 PRD 实现打开系统页或保持静止，核对没有误导航或崩溃 | 支持设备打开扫描页，缺服务设备留在原页 |
-| 动画及状态错位 | 用正常计时复测进入、完成、取消、退后台再返回，视觉可另采中段帧。核对一次操作产生一次结果 | 取消转换后恢复，避免进度动画结束时重复插入结果 |
-| 启动黑屏 | 安装指定 APK，做浅色和深色模式冷启动，采集启动到首页的连续画面和日志，复测用户报告的机型 | 回测新装、覆盖安装和授权返回，记录设备、包哈希、实测时间和是否看到黑屏 |
-| 设计还原差异 | 同设备、同语言、同数据、同状态采集画面。先定位安全区、字体、尺寸和素材边界，再对交互独立断言 | 两版对照图标题位置相同，键盘出现有时序差异，记录实测结论 |
+| Problem | Copyable prompt | Acceptance example |
+| --- | --- | --- |
+| Design sources disagree | Compare the same entry point in both designs and the approved PRD. List differences in labels, actions, and return targets. Ask about any unresolved decision. | Two versions lead to different screens. Record the chosen destination and design node. |
+| Shapes or visual hierarchy drift | Inspect this asset group for silhouette, recognition, material, and hierarchy. Identify and repair affected assets. | Compare updated icons at their real display size using the same card layout. |
+| Transparency, resolution, or visible bounds are wrong | Check the source size, alpha channel, visible bounds, and runtime scaling across the group. Inspect edges on light and dark backgrounds. Export again from available source layers. | A transparent export removes the visible edge box on a dark background. Confirm the asset at its actual display size. |
+| Bottom action or keyboard overlaps content | Capture the control, system bars, and keyboard. Inspect other instances of the same component and then tap the last action after the fix. | Open the longest sheet and tap its last row under both gesture and three-button navigation. |
+| Results screen returns to the wrong place | Compare the route specification and actual navigation stack. Exercise Close, system Back, and returning from preview. Record the destination for each. | Closing the result opens Home. Returning from preview first reaches the result. |
+| System capability is unavailable | Exercise the action on devices with and without the capability. Follow the approved behavior and check for crashes or unexpected navigation. | Scanning opens on a supported device. An unavailable scanner leaves the user on the current screen. |
+| Animation and state get out of sync | Use normal timing to test entry, completion, cancellation, and background return. Capture a separate intermediate frame if needed. | Cancel and resume conversion, then verify the completion event adds exactly one result. |
+| Black screen at launch | Install the identified APK and capture startup through the first screen in light and dark modes. Record versions, device, and logs, including any reproduction on the reported model. | Check fresh install, upgrade, and returning after permissions. Record whether a black frame was observed in each case. |
+| Screen and interaction differ | Capture both versions with matching device settings, language, test data, and screen state. Compare layout separately from navigation and control behavior. | Screens align by layout, while the keyboard appears at different times. Record the observed difference. |

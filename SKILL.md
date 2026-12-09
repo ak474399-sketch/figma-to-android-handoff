@@ -1,40 +1,40 @@
 ---
 name: figma-to-android-handoff
-description: 将已定稿的 Figma 设计或完整切图包实现为 Android 原生交互 Demo，并交付可安装 APK、源码和完整交接 ZIP。适用于从设计直接开发，以及基于已有 Flutter 或 Android Demo 做逐页迁移回测。
+description: Implement approved Figma designs or complete asset exports as native Android interactive demos, then deliver an installable APK, source code, and a handoff ZIP. Use for design-to-code work or screen-by-screen migration from an existing Flutter or Android demo.
 ---
 
-# Figma 到 Android 原生交付
+# Figma to Native Android Handoff
 
-## 一、全局规范
+## 1. Project rules
 
-设计稿决定页面和文案，已确认的 PRD 或交互表决定行为。旧 Demo 可作为迁移基线。来源冲突时列出页面、具体差异和采用哪个版本，等用户决定后推进受影响模块。图标、插画、纹理使用独立素材。文字、按钮、列表、表单和路由使用原生组件，保留触控、滚动和系统返回语义。
+Use the approved design for layout and copy and the approved PRD or interaction map for behavior. An existing demo can serve as the migration baseline. When sources disagree, list the affected screens and decisions and pause those modules for confirmation. Render text, controls, lists, forms, and navigation with native components. Use individual image assets for icons, illustrations, and textures.
 
-默认交付离线视觉交互 Demo。逐项记录本地模拟、真实系统能力和留空入口。真实存储改动、外部服务、商业 SDK 和发布按项目确认的范围执行。采用独立测试包名、调试签名及独立测试配置。新 App 工程先确认 Git 方案，已有工程沿用现有远程。
+The default deliverable is an offline interactive demo. Record mocked behavior, real system capabilities, and intentionally inactive entry points. Apply project approvals to real data changes, external integrations, commercial SDKs, and publishing. Use a distinct test package ID, debug signing, and isolated test configuration. Confirm the Git plan for a new project and use the existing remote for an existing project.
 
-## 二、必备依赖
+## 2. Dependencies
 
-**开工先查询工具和资料，再一次问清剩余缺项。** 告知用户提供 **Figma URL（含目标画板且可访问）或完整切图包**。查验本机已有的 Figma 读取/导出或本地解包能力、Android SDK、JDK、Gradle Wrapper、adb、模拟器或目标设备。已有 Flutter Demo 迁移时额外查 Flutter 基线运行入口。登记发现的版本或入口，并验证实际可用性。
+**Before implementation, inspect the local environment and ask only about unresolved inputs or capabilities.** Tell the user to provide **an accessible Figma URL pointing to the target frames or a complete exported asset package**. Check the chosen design or extraction route, Android SDK, JDK, Gradle Wrapper, adb, and available devices. Check Flutter only when the migration baseline must be rebuilt. Record versions or tool entry points and verify they work.
 
-按当前输入路线判定必需依赖。Figma 画板读取、切图导出、原始设计文件可交付应分别检查。提供完整切图包时可走本地路线。有必需依赖未安装时，请用户明确授权后安装，告知名称、来源、安装位置或影响及当前受阻步骤。工具已安装但需登录、连插件或开设计权限时，列出对应授权入口。等待时只推进独立工作。检查方法、依赖出处和可复制话术见 [依赖检查](references/preflight.md)。
+Verify frame access, layer export, and original-design handoff permission separately. A complete local export can proceed without a Figma connection. If a dependency required for the chosen route is missing, explain its name, source, installation impact, and blocked step and request explicit approval before installation. If sign-in, connection, or permission is missing, identify the relevant access path. Advance work that can continue independently while waiting. See [dependency checks](references/preflight.md).
 
-## 三、整体流程
+## 3. Workflow
 
-1. 安全盘点规格 ZIP，读取源稿，登记设计版本和页面入口。拆出页面、弹层、动画及外部系统载体，逐项记录去重、冲突和未覆盖状态。用页面及交互表确认首版范围。
-2. 选择一个包含关键状态的代表模块。对于已确认的定稿，直接用原稿及素材做实现对照。有改版或素材缺口时先确认预览方向。
-3. 默认每批完成一个闭环模块。依次定位设计节点和尺寸，分离素材，核对透明度和有效边界，必要时修复或重做并确认，再回填到原生控件。复杂动画先确认独立播放效果，再接入业务状态。模块覆盖入口、状态变化、取消、完成和返回。
-4. 构建测试 APK，安装到确认的设备，按相同尺寸、状态和输入数据逐页对照。迁移项目复走原版交互。修复后复测受影响模块和相邻路径。
-5. 组装一份自包含交接 ZIP，从空目录解压复核。按 [验收与交付](references/acceptance.md) 绑定源码、素材、测试包和验证记录。
+1. Inspect the specification ZIP, record sources and design versions, and inventory screens, overlays, animations, and system surfaces. Map duplicates and conflicts and confirm the first delivery scope.
+2. Pick a representative module with key states. For an approved design, proceed to implementation review using the existing design and assets. Confirm a preview when design changes or missing assets affect the visual direction.
+3. Complete one interaction module per batch by default. Identify design nodes and intended dimensions, extract individual assets, inspect transparency and visible bounds, then repair and review only affected assets before integrating them into native components. Review complex animations independently before wiring them to state. Cover entry, transitions, cancellation, completion, and return.
+4. Build a test APK, install it on the agreed target, and compare matching viewport sizes, screen states, and sample data. For migrations, replay the baseline interaction paths. Recheck the affected and adjacent flows after a fix.
+5. Build one self-contained handoff ZIP. Extract it into an empty directory and verify its contents and references. Use [acceptance and delivery](references/acceptance.md) to tie source, assets, APK, and test evidence together.
 
-## 四、输入内容
+## 4. Inputs
 
-规格 ZIP 为必选，须由用户提供。可读的 Figma URL 和规格 ZIP 搭配使用，规格 ZIP 可只存需求、参考截图及目标画板清单。完整切图包 ZIP 若已含规格和参考，可作为同一个输入。切图包包含整页参考、独立素材、资源尺寸和拟对应页面，并给出可获得的原始设计。
+A user-supplied specification ZIP is required. A Figma URL can be paired with a ZIP containing requirements, screenshots, and frame references. A complete asset export ZIP can satisfy both requirements if it contains the specification and references. Include full-screen references, independent exports, source dimensions, display dimensions, screen mappings, and available originals.
 
-开工前确认产品名、界面语言、平台和现有工程、首版范围、交互规则、视觉方向、验收设备安排和 Git 方案。已有答案直接复用。迁移时另确认可运行的原版或其可定位版本及样例数据。缺必填时先盘点、列缺口和影响。真机安排可记为待定或不可用，并明确候选包可验证的范围。
+Confirm the product name, UI language, platform, existing project, first-version scope, interactions, visual direction, device availability, and Git plan. Reuse decisions already supplied. For migration, identify the baseline version or runnable build and test data. If required inputs are missing, inventory what is present and report the affected work before implementation. A missing physical device can remain pending for candidate delivery.
 
-## 五、提示词规范
+## 5. Prompts
 
-用「目标 → 依据与证据 → 需要改动 → 产出 → 验收」组织请求。写明目标页面编号、状态、设计图层或源码路径。按症状遍历同类组件，用实际画面和路径证明修复。模板和实例见 [常见问题与修复提示词](references/prompt-cases.md)。
+Structure repair requests around the goal, supporting evidence, changes, output, and verification. Name the exact screen, state, layer, or source path. Inspect similar components when a symptom appears across the project and verify repairs on the actual screen. See [repair prompts and examples](references/prompt-cases.md).
 
-## 六、验收规范
+## 6. Acceptance
 
-顺序为设计与预览、素材、实现逐页对照、模拟器、真机、模块汇总、最终回归、交接 ZIP 复核。画面比对和实际交互分别记录。设计一致性、逐像素一致和一次测试通过各有独立证据。没有真机证据时标待验并交付现有可用候选。每次交 APK 同步范围、验证环境、实测结果和剩余项。归档模板及通过条件见 [验收与交付](references/acceptance.md)。
+Review designs and previews, assets, implementation comparisons, emulator runs, physical-device runs, module results, final regression, and ZIP contents in that order. Record visual comparisons and tested interactions separately. Pixel equality, screen coverage, and passing test paths require separate evidence. Report pending device checks and provide the available candidate. With each APK, report scope, target environment, verified behavior, and remaining work. See [acceptance and delivery](references/acceptance.md).

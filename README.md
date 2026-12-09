@@ -1,21 +1,66 @@
-# Figma → Android 原生交接 Skill
+# Figma to Android Handoff
 
-把已定稿的 Figma 设计或完整切图包做成可点击的 Android Demo，交付 APK、原生源码和包含设计与回测证据的 ZIP。
+A Codex skill for turning approved Figma designs or exported design assets into an installable native Android demo, with source code and review evidence in one handoff ZIP.
 
-## 安装到 Codex
+[What it does](#what-it-does) · [Dependencies](#dependencies) · [Install](#install) · [Required inputs](#required-inputs) · [Deliverables](#deliverables) · [Example](#example)
 
-确认本机已有 Git，并在终端运行以下命令。若目标目录已有这个 Skill，请先查看现有版本。
+## What it does
+
+- **Build a demo from an approved design.** Convert screens into native Android components and reuse authorized icons and illustrations. Review a representative flow before implementing the rest.
+- **Migrate an existing demo.** Use a Flutter or Android build as a baseline, then compare screens, navigation, dialogs, and return behavior during the native migration.
+- **Hand the project to another developer or coding agent.** Package the specification, original design files where available, source, assets, installable APK, and regression evidence together.
+
+The default scope is an offline interactive demo. Agree on real device capabilities, backend integrations, and production publishing separately.
+
+## Dependencies
+
+Codex checks the available tools and the actual design access before implementation. It asks for approval before installing any missing required dependency.
+
+| Dependency | When you need it | Download or source |
+| --- | --- | --- |
+| Codex and this skill | Required to run the workflow | [Codex](https://openai.com/codex/), [skill repository](https://github.com/ak474399-sketch/figma-to-android-handoff) |
+| Git | If you use the clone command below | [Git downloads](https://git-scm.com/downloads) |
+| Figma MCP or the Figma connector | If the design source is a Figma URL. Verify board reading and asset export separately | [Figma MCP setup](https://developers.figma.com/docs/figma-mcp-server/) |
+| ZIP reader and image inspection tool | For local references and exported assets. Reuse tools already installed | [7-Zip downloads](https://www.7-zip.org/download.html), [Pillow source](https://github.com/python-pillow/Pillow) |
+| Android SDK, Build Tools, and a compatible JDK | To build the APK. Use the versions required by the project | [Android Studio and SDK](https://developer.android.com/studio), [Eclipse Temurin JDKs](https://adoptium.net/temurin/releases/) |
+| Gradle Wrapper | To run the project's Gradle build | [Gradle releases](https://gradle.org/releases/) |
+| adb and an Android emulator or test device | To install, launch, and verify the APK | [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools), [Android Emulator setup](https://developer.android.com/studio/run/emulator) |
+| Flutter SDK | Only if you need to rebuild a Flutter baseline. An existing runnable APK can be used for comparison | [Flutter installation](https://docs.flutter.dev/install), [Flutter source](https://github.com/flutter/flutter) |
+
+A complete local asset package can be processed without a Figma connection. When a dependency is missing, Codex reports the source, installation impact, and blocked step before asking for approval.
+
+## Install
+
+Clone the repository into your Codex skills directory. If the directory already contains the skill, review the existing checkout before updating it.
 
 ```bash
 git clone https://github.com/ak474399-sketch/figma-to-android-handoff.git "${CODEX_HOME:-$HOME/.codex}/skills/figma-to-android-handoff"
 ```
 
-在新的 Codex 对话中使用 `$figma-to-android-handoff`。
+Start a new Codex conversation and invoke `$figma-to-android-handoff`.
 
-## 第一次怎么用
+## Required inputs
 
-上传规格 ZIP，并提供可访问的 Figma 画板 URL 或完整切图包。若 ZIP 已包含完整切图和需求，可以用同一份 ZIP。再告诉 Codex 产品名、界面语言和想做的首版范围。
+| Input | What to provide |
+| --- | --- |
+| Specification ZIP | Required. Include the product requirements or interaction notes, full-screen references, and the target screen inventory. |
+| Design source | Provide an accessible **Figma URL** pointing to the approved frames, or a **complete exported asset package** with full-screen references, individual assets, source dimensions, intended display sizes, and screen mappings. If the export ZIP also contains the specification and references, a single ZIP is sufficient. |
+| Product decisions | Product name, UI language, Android target, first-version scope, key interactions, and the intended use of mocks or real system behavior. |
+| Project and acceptance | Existing source if applicable, project location, Git decision, and emulator or physical-device availability. |
+| Migration baseline | For migrations, provide the original version, runnable build or source, and sample data needed to reproduce the interaction paths. |
 
-> 用 $figma-to-android-handoff 把这套稿做成 Android 原生交互 Demo。规格 ZIP 已上传，设计源见我给的画板 URL。开工前先检查能否读稿、导素材、构建和安装，缺依赖先列出并请求授权。最终给我测试 APK 和一份含原稿、PRD、源码和逐页回测的 ZIP。
+## Deliverables
 
-工作入口见 [SKILL.md](SKILL.md)。
+| Deliverable | Contents |
+| --- | --- |
+| Installable test APK | Android demo with a recorded package ID, version, signing type, and SHA-256 checksum. |
+| Native Android source | Project files, Gradle Wrapper, runtime assets, and build instructions. |
+| Design and requirements | PRD or approved interaction specification, original design files where available, and a map from design assets to code. |
+| Review evidence | Side-by-side screenshots, interaction checks, tested device details, known differences, and pending verification. |
+| Handoff ZIP | A single archive containing the source, APK, design and verification materials, with `PROJECT_HANDOFF.md` as the entry point. |
+
+## Example
+
+> Use $figma-to-android-handoff to build an English-language Android demo. I have attached the specification ZIP and included a Figma link to the approved frames. Check design access and Android build dependencies first. Ask before installing anything missing. After implementation, compare screens and interactions, then deliver the APK and one ZIP with source, design files, requirements, and test evidence.
+
+See the [workflow](SKILL.md), [dependency checks](references/preflight.md), [repair examples](references/prompt-cases.md), and [acceptance checklist](references/acceptance.md).

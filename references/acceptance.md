@@ -1,30 +1,30 @@
-# 验收与交付
+# Acceptance and delivery
 
-## 记录模板
+## Evidence templates
 
-- 范围行：编号｜页面、弹层、动画或系统载体｜设计节点与源版本｜纳入、排除或待确认｜实现路径。
-- 素材行：源文件与节点｜资源名｜原始尺寸｜显示尺寸｜透明检查｜代码路径及引用页面。
-- 画面对照行：状态编号｜参考版本｜当前截图｜设备、分辨率、字体和系统模式｜观察差异｜结论。
-- 交互行：编号｜前置数据｜操作｜期望落点及数据变化｜实测｜证据｜缺陷。
-- 安装行：包名｜版本｜签名类别｜SHA-256｜设备与系统版本｜安装和运行结果。
+- Scope row — ID, page or state type, design node and version, scope decision, implementation path.
+- Asset row — source file and node, resource name, intrinsic and display sizes, alpha check, code path, and screens using it.
+- Visual comparison row — state ID, reference version, reference and candidate screenshots, device settings, observed differences, and verdict.
+- Interaction row — ID, sample data, action, expected destination and data changes, actual result, evidence, and defect status.
+- Installation row — package ID, version, signing type, SHA-256, device and OS, installation result, and launch result.
 
-## 分层通过条件
+## Acceptance sequence
 
-1. 代表页和模块清单得到确认，覆盖空态、结果和必要弹层。素材在标定尺寸下清晰，边缘和背景符合设计。素材修改只重开受影响项。
-2. 实现页面按同一设备参数、语言、数据和交互状态对照。对照索引保留原版当前采集或历史截图的来源。有偏差给实际位置和表现。
-3. 模拟器安装候选 APK 后验证冷启动、首启、系统栏、键盘、主路径和取消返回。按功能需加入拒绝权限、空数据、失败、重复点击、动画生命周期。通过截图和日志记录。没有实测的分支明示待验。
-4. 真机重点验证分辨率与系统栏、输入法、真实触控、缩放拖拽、权限、覆盖安装和曾报故障机型。设备或授权缺失标待验。用户确认和机器检查分别登记。
-5. 完成跨模块回归，检查进入、完成、取消、异常、重复操作和数据保持。交付 APK 以实际安装的包为准，按需要使用 `aapt`、`apksigner`、`adb` 与 SHA-256 核验身份和签名。再次构建后重核身份和受影响行为。记录截图数量、页面/弹层/动画覆盖和交互结果各自的口径。
+1. Confirm the representative design and module inventory, including empty, result, and overlay states. Review asset sharpness, background, and edge behavior at the intended size. Reopen only the checks affected by revisions.
+2. Compare implemented pages with matching device settings, language, input data, and state. Label whether reference images were captured for this comparison or came from the archive. Describe observable differences and their location.
+3. Install the candidate APK on the emulator. Test cold start, onboarding, system bars, keyboard, primary paths, cancellation, and return. Use each module's scope to drive permission denial, empty data, errors, retries, and animation lifecycle checks. Record screenshots, logs, and pending paths.
+4. Use a physical device to review touch, scaling, drag gestures, permissions, keyboard, upgrade installation, and previously reported issues. If a device or authorization is unavailable, record the check as pending. Record user sign-off separately from automated checks.
+5. Regress cross-module paths, cancellation, failures, repeated actions, and state persistence. Match the handed-off APK to the installed candidate. Use `aapt`, `apksigner`, `adb`, and SHA-256 when verifying identity and signatures. After a rebuild, recheck identity and affected behavior. Report screen and overlay counts separately from screenshots and test paths.
 
-## 一份交接 ZIP
+## Handoff ZIP
 
-建议顶层按用途放置：
+| Location | Contents |
+| --- | --- |
+| `PROJECT_HANDOFF.md` | Start here. Include product version, build and run commands, verified environments, remaining work, deployment state, and safe references for any required credentials. |
+| `PRD.md` or approved specification | Scope, routes, behavior, state transitions, and sample data notes. |
+| `design/` | Original design files that can be shared, frame references, and source versions. If original files are restricted, include authorized access instructions, the contact, available substitutes, and the missing items. |
+| `source/` | Native project, Gradle Wrapper, build declarations, runtime assets, and a map from design nodes and exports to code references. |
+| `apk/` | The validated APK and SHA-256. Explain the purpose of any separate review build. |
+| `verification/` | Screenshot index and images, interaction checks, runtime logs, and remaining differences. |
 
-- `PROJECT_HANDOFF.md` 作为入口，写明最近更新、项目版本、运行与构建方式、验证环境、待办、部署状态，以及凭证的非敏感位置和获取方式。确认无需凭证时写明。
-- `PRD.md` 或已定稿规格，加页面路由、状态和案例数据说明。
-- `design/` 存可交付的原始设计文件、画板参考和源版本。原稿因权限无法入包时附授权访问链接、负责人和可用替代资料，并在交付说明标记缺项。
-- `source/` 存完整原生源码、Gradle Wrapper、构建声明与运行素材。素材映射表关联源节点、导出文件和应用内引用。
-- `apk/` 存经过验证的可安装 APK 和 SHA-256。额外审阅包写清用途和区别。
-- `verification/` 存画面对照索引、原始截图、交互清单、运行日志和剩余差异。
-
-从空目录解压后核对 ZIP 完整性、相对路径与资源引用，打开交接文档和截图索引。在可用环境里从解压的源码验证构建入口，安装包再对照候选版本与摘要。公开版归档排除密钥、私有签名、生产配置、个人信息及未经授权的设计资产。缺项时写明来源、影响和实际验证范围。
+Extract into an empty directory and check archive integrity, relative paths, resource references, and the screenshot index. Verify the build entry point from the extracted source when the environment is available. Match the APK against the verified candidate and checksum. Public archives exclude secrets, private signing material, production settings, personal information, and assets without permission to share.
