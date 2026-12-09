@@ -28,3 +28,13 @@
 | `verification/` | Screenshot index and images, interaction checks, runtime logs, and remaining differences. |
 
 Extract into an empty directory and check archive integrity, relative paths, resource references, and the screenshot index. Verify the build entry point from the extracted source when the environment is available. Match the APK against the verified candidate and checksum. Public archives exclude secrets, private signing material, production settings, personal information, and assets without permission to share.
+
+## Recipient replay
+
+Use only the exported ZIP and its stated prerequisites for the recipient check. Build from a clean extraction outside the original workspace. Include exact commands for the tested build variant, device selection, APK installation, and regression entry point, plus test APKs when they are needed for replay. Keep paths in reports relative to the ZIP. If a report generator or test needs baseline frames, a screen inventory, or a fixture, include those inputs or give a verified acquisition path.
+
+Separate the timestamp of a baseline image from the current run. Record the scope separately for fresh versus archived reference images, live interaction assertions, platform-specific paths, skipped states, and physical devices.
+
+For a machine-readable check, put `HANDOFF_MANIFEST.json` at the ZIP root. List every file except the manifest itself, using its relative path, SHA-256 of the original bytes, and role. Required roles are `handoff`, `specification`, `source`, `asset_map`, `apk`, and `verification`. Use `original_design` if included or a nonempty `original_design_access` field with access instructions and the gap. Other files can use descriptive roles. For example, an entry has the shape `{"path":"PROJECT_HANDOFF.md","sha256":"ACTUAL_SHA256","role":"handoff"}`.
+
+From an installed skill directory, run `python3 scripts/check_handoff.py PATH_TO_HANDOFF.zip`. The script reads archive entries and verifies manifest coverage and hashes. It does not build the source, run the APK, verify design access, or open the replay report. Do those checks separately.

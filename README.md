@@ -20,6 +20,7 @@ Codex checks the available tools and the actual design access before implementat
 | --- | --- | --- |
 | Codex and this skill | Required to run the workflow | [Codex](https://openai.com/codex/), [skill repository](https://github.com/ak474399-sketch/figma-to-android-handoff) |
 | Git | If you use the clone command below | [Git downloads](https://git-scm.com/downloads) |
+| Python | For the optional ZIP integrity checker | [Python downloads](https://www.python.org/downloads/) |
 | Figma MCP or the Figma connector | If the design source is a Figma URL. Verify board reading and asset export separately | [Figma MCP setup](https://developers.figma.com/docs/figma-mcp-server/) |
 | ZIP reader and image inspection tool | For local references and exported assets. Reuse tools already installed | [7-Zip downloads](https://www.7-zip.org/download.html), [Pillow source](https://github.com/python-pillow/Pillow) |
 | Android SDK, Build Tools, and a compatible JDK | To build the APK. Use the versions required by the project | [Android Studio and SDK](https://developer.android.com/studio), [Eclipse Temurin JDKs](https://adoptium.net/temurin/releases/) |
@@ -58,6 +59,10 @@ Start a new Codex conversation and invoke `$figma-to-android-handoff`.
 | Design and requirements | PRD or approved interaction specification, original design files where available, and a map from design assets to code. |
 | Review evidence | Side-by-side screenshots, interaction checks, tested device details, known differences, and pending verification. |
 | Handoff ZIP | A single archive containing the source, APK, design and verification materials, with `PROJECT_HANDOFF.md` as the entry point. |
+
+### Verify a received ZIP
+
+From the skill directory, run `python3 scripts/check_handoff.py PATH_TO_HANDOFF.zip` with Python 3.8 or later. The checker verifies the contents and hashes from the handoff manifest. Open `PROJECT_HANDOFF.md` after extraction for the build and interaction replay steps.
 
 ## Example
 

@@ -23,7 +23,7 @@ Verify frame access, layer export, and original-design handoff permission separa
 2. Pick a representative module with key states. For an approved design, proceed to implementation review using the existing design and assets. Confirm a preview when design changes or missing assets affect the visual direction.
 3. Complete one interaction module per batch by default. Identify design nodes and intended dimensions, extract individual assets, inspect transparency and visible bounds, then repair and review only affected assets before integrating them into native components. Review complex animations independently before wiring them to state. Cover entry, transitions, cancellation, completion, and return.
 4. Build a test APK, install it on the agreed target, and compare matching viewport sizes, screen states, and sample data. For migrations, replay the baseline interaction paths. Recheck the affected and adjacent flows after a fix.
-5. Build one self-contained handoff ZIP. Extract it into an empty directory and verify its contents and references. Use [acceptance and delivery](references/acceptance.md) to tie source, assets, APK, and test evidence together.
+5. Build one self-contained handoff ZIP. Verify it with `scripts/check_handoff.py`, then extract it into an empty directory and run the recipient check without access to the original workspace. Use [acceptance and delivery](references/acceptance.md) to tie source, assets, APK, and test evidence together.
 
 ## 4. Inputs
 
