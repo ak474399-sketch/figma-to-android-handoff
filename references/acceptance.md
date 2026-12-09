@@ -38,3 +38,9 @@ Separate the timestamp of a baseline image from the current run. Record the scop
 For a machine-readable check, put `HANDOFF_MANIFEST.json` at the ZIP root. List every file except the manifest itself, using its relative path, SHA-256 of the original bytes, and role. Required roles are `handoff`, `specification`, `source`, `asset_map`, `apk`, and `verification`. Use `original_design` if included or a nonempty `original_design_access` field with access instructions and the gap. Other files can use descriptive roles. For example, an entry has the shape `{"path":"PROJECT_HANDOFF.md","sha256":"ACTUAL_SHA256","role":"handoff"}`.
 
 From an installed skill directory, run `python3 scripts/check_handoff.py PATH_TO_HANDOFF.zip`. The script reads archive entries and verifies manifest coverage and hashes. It does not build the source, run the APK, verify design access, or open the replay report. Do those checks separately.
+
+## Timing-sensitive checks
+
+For steady screens, wait for a visible control that identifies the target state instead of relying on a fixed sleep. Use the defined dismiss action when testing an explicit Cancel button. Test Android system Back separately, including cases where the keyboard may consume the first press.
+
+A transient splash or progress state can finish while the test framework waits for the UI to become idle. Record a missed frame separately from a failed launch. Test normal completion with the actual timer. If deterministic sampling or a pause is needed to test a mid-animation action, keep it in the test harness, label the evidence, and also run the production-timing path. Verify cold-start screen evidence independently of the main interaction suite.
